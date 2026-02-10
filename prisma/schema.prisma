@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Game {
+  id              String       @id @default(cuid())
+  courtId         String
+  creatorId       String
+  startsAt        DateTime
+  durationMinutes Int
+  status          String
+  team1Score      String?
+  team2Score      String?
+  ratingSnapshot  Json?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  court           Court        @relation(fields: [courtId], references: [id])
+  creator         User         @relation("GameCreator", fields: [creatorId], references: [id])
+  players         GamePlayer[]
+}
+
+model GamePlayer {
+  id        String   @id @default(cuid())
+  gameId    String
+  userId    String
+  status    String
+  role      String
+  team      Int?
+  createdAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, userId])
+  @@index([gameId])
+  @@index([userId])
+}
+
+model Court {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  order Int    @default(0)
+  Game  Game[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  telegramId   String       @unique
+  username     String?
+  firstName    String?
+  language     String
+  courtSide    String
+  rating       Decimal      @default(2) @db.Decimal(3, 2)
+  reliability  Decimal      @default(0.5) @db.Decimal(3, 2)
+  gamesPlayed  Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  createdGames Game[]       @relation("GameCreator")
+  GamePlayer   GamePlayer[]
+}
