@@ -386,7 +386,6 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Game: 'Game',
   GamePlayer: 'GamePlayer',
-  Court: 'Court',
   User: 'User'
 } as const
 
@@ -403,7 +402,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "game" | "gamePlayer" | "court" | "user"
+    modelProps: "game" | "gamePlayer" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -555,80 +554,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Court: {
-      payload: Prisma.$CourtPayload<ExtArgs>
-      fields: Prisma.CourtFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.CourtFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.CourtFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        findFirst: {
-          args: Prisma.CourtFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.CourtFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        findMany: {
-          args: Prisma.CourtFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>[]
-        }
-        create: {
-          args: Prisma.CourtCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        createMany: {
-          args: Prisma.CourtCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.CourtCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>[]
-        }
-        delete: {
-          args: Prisma.CourtDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        update: {
-          args: Prisma.CourtUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        deleteMany: {
-          args: Prisma.CourtDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.CourtUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.CourtUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>[]
-        }
-        upsert: {
-          args: Prisma.CourtUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourtPayload>
-        }
-        aggregate: {
-          args: Prisma.CourtAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCourt>
-        }
-        groupBy: {
-          args: Prisma.CourtGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CourtGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.CourtCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CourtCountAggregateOutputType> | number
-        }
-      }
-    }
     User: {
       payload: Prisma.$UserPayload<ExtArgs>
       fields: Prisma.UserFieldRefs
@@ -744,7 +669,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const GameScalarFieldEnum = {
   id: 'id',
-  courtId: 'courtId',
+  court: 'court',
   creatorId: 'creatorId',
   startsAt: 'startsAt',
   durationMinutes: 'durationMinutes',
@@ -752,6 +677,10 @@ export const GameScalarFieldEnum = {
   team1Score: 'team1Score',
   team2Score: 'team2Score',
   ratingSnapshot: 'ratingSnapshot',
+  reminderUpcoming24hSentAt: 'reminderUpcoming24hSentAt',
+  reminderUpcoming1hSentAt: 'reminderUpcoming1hSentAt',
+  reminderClose1hSentAt: 'reminderClose1hSentAt',
+  lastCloseReminderSentAt: 'lastCloseReminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -770,16 +699,6 @@ export const GamePlayerScalarFieldEnum = {
 } as const
 
 export type GamePlayerScalarFieldEnum = (typeof GamePlayerScalarFieldEnum)[keyof typeof GamePlayerScalarFieldEnum]
-
-
-export const CourtScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  slug: 'slug',
-  order: 'order'
-} as const
-
-export type CourtScalarFieldEnum = (typeof CourtScalarFieldEnum)[keyof typeof CourtScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -857,6 +776,20 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Court'
+ */
+export type EnumCourtFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Court'>
+    
+
+
+/**
+ * Reference to a field of type 'Court[]'
+ */
+export type ListEnumCourtFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Court[]'>
     
 
 
@@ -1026,7 +959,6 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   game?: Prisma.GameOmit
   gamePlayer?: Prisma.GamePlayerOmit
-  court?: Prisma.CourtOmit
   user?: Prisma.UserOmit
 }
 

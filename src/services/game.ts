@@ -1,11 +1,14 @@
+import type { Court } from "../generated/prisma/enums.js";
 import { prisma } from "../db/prisma.js";
+import { COURTS } from "../lib/courts.js";
 
-export async function getCourts() {
-  return prisma.court.findMany({ orderBy: { order: "asc" } });
+/** All courts (enum values in display order). */
+export function getCourts(): Court[] {
+  return COURTS;
 }
 
 export async function createGame(params: {
-  courtId: string;
+  court: Court;
   creatorId: string;
   startsAt: Date;
   durationMinutes: number;
@@ -16,7 +19,6 @@ export async function createGame(params: {
       status: "created",
     },
     include: {
-      court: true,
       creator: true,
       players: { include: { user: true } },
     },
@@ -27,7 +29,6 @@ export async function getGameById(id: string) {
   return prisma.game.findUnique({
     where: { id },
     include: {
-      court: true,
       creator: true,
       players: { include: { user: true } },
     },
@@ -38,7 +39,7 @@ export async function getGameByShortId(shortId: string) {
   // We'll use first 8 chars of cuid as short link
   const games = await prisma.game.findMany({
     where: { id: { startsWith: shortId } },
-    include: { court: true, creator: true, players: { include: { user: true } } },
+    include: { creator: true, players: { include: { user: true } } },
     take: 1,
   });
 
@@ -48,7 +49,7 @@ export async function getGameByShortId(shortId: string) {
 export async function addPlayerToGame(gameId: string, userId: string, status: "pending" | "approved" = "pending", role: "owner" | "player" = "player") {
   return prisma.gamePlayer.create({
     data: { gameId, userId, status, role },
-    include: { user: true, game: { include: { court: true, creator: true } } },
+    include: { user: true, game: { include: { creator: true } } },
   });
 }
 
@@ -62,15 +63,7 @@ export async function updateGamePlayerStatus(gamePlayerId: string, status: "appr
   return prisma.gamePlayer.update({
     where: { id: gamePlayerId },
     data: { status },
-    include: { user: true, game: { include: { court: true, players: { include: { user: true } } } } },
-  });
-}
-
-export async function getGamesByCreator(creatorId: string) {
-  return prisma.game.findMany({
-    where: { creatorId },
-    include: { court: true, players: { include: { user: true } } },
-    orderBy: { startsAt: "desc" },
+    include: { user: true, game: { include: { players: { include: { user: true } } } } },
   });
 }
 
@@ -81,7 +74,7 @@ export async function getGamesWhereUserParticipates(userId: string) {
         some: { userId, status: "approved" },
       },
     },
-    include: { court: true, creator: true, players: { include: { user: true } } },
+    include: { creator: true, players: { include: { user: true } } },
     orderBy: { startsAt: "desc" },
   });
 }
@@ -101,7 +94,7 @@ export async function setGameScore(gameId: string, team1Score: string, ratingSna
   return prisma.game.update({
     where: { id: gameId },
     data,
-    include: { court: true, players: { include: { user: true } } },
+    include: { players: { include: { user: true } } },
   });
 }
 
@@ -109,7 +102,7 @@ export async function setGameFinishedNoScore(gameId: string) {
   return prisma.game.update({
     where: { id: gameId },
     data: { status: "finished" },
-    include: { court: true, players: { include: { user: true } } },
+    include: { players: { include: { user: true } } },
   });
 }
 
@@ -149,4 +142,80 @@ export async function getApprovedPlayerIds(gameId: string): Promise<string[]> {
   });
 
   return players.map((p) => p.userId);
+}
+
+const gameWithPlayersInclude = { creator: true, players: { include: { user: true } } } as const;
+
+/** Non-finished games starting in ~24h (23–25h window) that haven't had 24h reminder. */
+export async function getGamesForUpcomingReminder24h(now: Date) {
+  const from = new Date(now.getTime() + 23 * 60 * 60 * 1000);
+  const to = new Date(now.getTime() + 25 * 60 * 60 * 1000);
+
+  return prisma.game.findMany({
+    where: {
+      status: { not: "finished" },
+      startsAt: { gte: from, lte: to },
+      reminderUpcoming24hSentAt: null,
+    },
+    include: gameWithPlayersInclude,
+  });
+}
+
+/** Non-finished games starting in ~1h (50–70 min) that haven't had 1h reminder. */
+export async function getGamesForUpcomingReminder1h(now: Date) {
+  const from = new Date(now.getTime() + 50 * 60 * 1000);
+  const to = new Date(now.getTime() + 70 * 60 * 1000);
+
+  return prisma.game.findMany({
+    where: {
+      status: { not: "finished" },
+      startsAt: { gte: from, lte: to },
+      reminderUpcoming1hSentAt: null,
+    },
+    include: gameWithPlayersInclude,
+  });
+}
+
+/** Non-finished games where start + 1h has passed and owner hasn't been reminded yet. */
+export async function getGamesForOwnerCloseReminder1h(now: Date) {
+  const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
+
+  return prisma.game.findMany({
+    where: {
+      status: { not: "finished" },
+      startsAt: { lt: oneHourAgo },
+      reminderClose1hSentAt: null,
+    },
+    include: gameWithPlayersInclude,
+  });
+}
+
+/** Non-finished games where we already sent 1h reminder and last daily was >24h ago (or never). */
+export async function getGamesForOwnerCloseReminderDaily(now: Date) {
+  const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+
+  return prisma.game.findMany({
+    where: {
+      status: { not: "finished" },
+      reminderClose1hSentAt: { not: null },
+      OR: [{ lastCloseReminderSentAt: null }, { lastCloseReminderSentAt: { lt: dayAgo } }],
+    },
+    include: gameWithPlayersInclude,
+  });
+}
+
+export async function markReminderUpcoming24hSent(gameId: string) {
+  await prisma.game.update({ where: { id: gameId }, data: { reminderUpcoming24hSentAt: new Date() } });
+}
+
+export async function markReminderUpcoming1hSent(gameId: string) {
+  await prisma.game.update({ where: { id: gameId }, data: { reminderUpcoming1hSentAt: new Date() } });
+}
+
+export async function markReminderClose1hSent(gameId: string) {
+  await prisma.game.update({ where: { id: gameId }, data: { reminderClose1hSentAt: new Date() } });
+}
+
+export async function markLastCloseReminderSent(gameId: string) {
+  await prisma.game.update({ where: { id: gameId }, data: { lastCloseReminderSentAt: new Date() } });
 }

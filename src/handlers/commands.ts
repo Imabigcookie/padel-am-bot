@@ -3,11 +3,29 @@ import * as userService from "../services/user.js";
 import * as gameService from "../services/game.js";
 import { getLocale, toBcp47 } from "../lib/locale.js";
 import { getCourtLabel } from "../lib/courts.js";
+import { getAuthenticatedUser } from "../lib/auth.js";
 import type { BotContext } from "../context.js";
 import type { Locale } from "../lib/locale.js";
-import type { InlineKeyboardButton } from "grammy/types";
 
 export type { BotContext };
+
+const LANGUAGE_LABELS: Record<string, string> = {
+  en: "English",
+  ru: "Русский",
+  hy: "Հայերեն",
+};
+
+function getLanguageLabel(lang: string | null | undefined): string {
+  return LANGUAGE_LABELS[lang ?? "en"] ?? "English";
+}
+
+function getCourtSideTranslationKey(side: string | null | undefined): keyof typeof T {
+  if (side === "left") return T.courtSideLeft;
+
+  if (side === "right") return T.courtSideRight;
+
+  return T.courtSideBoth;
+}
 
 export async function handleStart(ctx: BotContext) {
   const telegramId = String(ctx.from?.id ?? "");
@@ -25,9 +43,7 @@ export async function handleStart(ctx: BotContext) {
     const shortId = startPayload.replace("game_", "").trim();
 
     if (shortId) {
-      let game = await gameService.getGameById(shortId);
-
-      if (!game) game = await gameService.getGameByShortId(shortId);
+      const game = await gameService.getGameById(shortId) ?? await gameService.getGameByShortId(shortId);
 
       if (game) {
         await sendGameJoinFlow(ctx, game, getLocale(user), user);
@@ -50,10 +66,7 @@ async function sendGameJoinFlow(
 ) {
   if (!game) return;
 
-  const timeStr = game.startsAt.toLocaleString(toBcp47(locale), {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
+  const timeStr = game.startsAt.toLocaleString(toBcp47(locale), { dateStyle: "short", timeStyle: "short" });
   const details = t(locale, T.gameDetails, {
     court: getCourtLabel(game.court, locale),
     duration: String(game.durationMinutes),
@@ -69,9 +82,7 @@ async function sendGameJoinFlow(
     return;
   }
 
-  const approvedCount = await gameService.getApprovedPlayersCount(game.id);
-
-  if (approvedCount >= 4) {
+  if (await gameService.getApprovedPlayersCount(game.id) >= 4) {
     await ctx.reply(details + "\n\n" + t(locale, T.gameFull));
 
     return;
@@ -97,111 +108,32 @@ export async function sendMainMenu(ctx: BotContext, locale: Locale) {
 }
 
 export async function handleMenu(ctx: BotContext) {
-  const user = await userService.getUserByTelegramId(String(ctx.from?.id));
+  const user = await getAuthenticatedUser(ctx);
 
-  if (!user) {
-    await ctx.reply(t("en", T.noAccount));
-
-    return;
-  }
+  if (!user) return;
 
   await sendMainMenu(ctx, getLocale(user));
 }
 
 export async function handleCreateGame(ctx: BotContext) {
-  const user = await userService.getUserByTelegramId(String(ctx.from?.id));
+  const user = await getAuthenticatedUser(ctx);
 
-  if (!user) {
-    await ctx.reply(t("en", T.noAccount));
-
-    return;
-  }
+  if (!user) return;
 
   await ctx.conversation.enter("createGame");
 }
 
-export async function handleMyGames(ctx: BotContext) {
-  const user = await userService.getUserByTelegramId(String(ctx.from?.id));
-
-  if (!user) {
-    await ctx.reply(t("en", T.noAccount));
-
-    return;
-  }
-
-  const games = await gameService.getGamesWhereUserParticipates(user.id);
-  const locale = getLocale(user);
-
-  if (games.length === 0) {
-    await ctx.reply(t(locale, T.noGames));
-
-    return;
-  }
-
-  const statusKey =
-    (s: string) =>
-    (s === "created" ? T.statusCreated : s === "finished" ? T.statusFinished : T.statusInProgress);
-
-  const botUsername = await import("../bot/config.js").then((m) => m.getBotUsername(ctx));
-  for (const g of games.slice(0, 10)) {
-    const timeStr = g.startsAt.toLocaleString(toBcp47(locale), { dateStyle: "short", timeStyle: "short" });
-    const line = t(locale, T.gameDetails, {
-      court: getCourtLabel(g.court, locale),
-      duration: String(g.durationMinutes),
-      time: timeStr,
-    });
-    const link = `https://t.me/${botUsername}?start=game_${g.id}`;
-    const isOwner = g.creatorId === user.id;
-    const statusLabel = t(locale, statusKey(g.status));
-    const buttons: InlineKeyboardButton[] = [];
-
-    if (isOwner && g.status !== "finished") {
-      buttons.push({ text: t(locale, T.finishGame), callback_data: `finish_${g.id}` });
-      buttons.push({ text: t(locale, T.deleteGame), callback_data: `delete_${g.id}` });
-    }
-
-    if (isOwner && g.status === "finished" && g.team1Score) {
-      buttons.push({ text: t(locale, T.editScore), callback_data: `score_enter_${g.id}` });
-    }
-
-    const inlineKeyboard: InlineKeyboardButton[][] = [];
-
-    if (g.status !== "finished") {
-      inlineKeyboard.push([{ text: t(locale, T.shareGameLink), url: link }]);
-    }
-
-    if (buttons.length) {
-      inlineKeyboard.push(buttons);
-    }
-
-    await ctx.reply(
-      `${line}\n${isOwner ? ` (${t(locale, T.owner)})` : ""} • ${statusLabel}`,
-      {
-        reply_markup: inlineKeyboard.length ? { inline_keyboard: inlineKeyboard } : undefined,
-      }
-    );
-  }
-}
+export { handleMyGames } from "./myGames.js";
 
 export async function handleMyProfile(ctx: BotContext) {
-  const user = await userService.getUserByTelegramId(String(ctx.from?.id));
+  const user = await getAuthenticatedUser(ctx);
 
-  if (!user) {
-    await ctx.reply(t("en", T.noAccount));
-
-    return;
-  }
+  if (!user) return;
 
   const locale = getLocale(user);
   const name = user.firstName ?? user.username ?? "-";
-  const languageLabel =
-    user.language === "ru" ? "Русский" : user.language === "hy" ? "Հայերեն" : "English";
-  const courtSideKey =
-    user.courtSide === "left"
-      ? T.courtSideLeft
-      : user.courtSide === "right"
-      ? T.courtSideRight
-      : T.courtSideBoth;
+  const languageLabel = getLanguageLabel(user.language);
+  const courtSideKey = getCourtSideTranslationKey(user.courtSide);
   const courtSide = t(locale, courtSideKey);
 
   await ctx.reply(

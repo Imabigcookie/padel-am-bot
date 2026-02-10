@@ -1,4 +1,4 @@
-import { Bot, session } from "grammy";
+import { Bot, session, type BotConfig } from "grammy";
 import { conversations, createConversation } from "@grammyjs/conversations";
 import { getInitialSession } from "./bot/session.js";
 import type { BotContext } from "./context.js";
@@ -16,8 +16,8 @@ function getSessionKey(ctx: { from?: { id: number }; chat?: { id: number } }): s
   return id ? String(id) : undefined;
 }
 
-export function createBot(token: string) {
-  const bot = new Bot<BotContext>(token);
+export function createBot(token: string, config?: BotConfig<BotContext>) {
+  const bot = new Bot<BotContext>(token, config);
 
   bot.use(
     session({

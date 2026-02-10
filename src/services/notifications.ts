@@ -1,6 +1,8 @@
 import type { Api } from "grammy";
 import { t } from "../i18n/index.js";
 import type { Locale } from "../i18n/keys.js";
+import { getCourtLabel } from "../lib/courts.js";
+import { toBcp47 } from "../lib/locale.js";
 import * as gameService from "./game.js";
 
 export async function notifyCreatorJoinRequest(
@@ -118,4 +120,32 @@ export async function notifyGameCancelled(
     const text = t(gp.user.language as Locale, "gameCancelled");
     await api.sendMessage(gp.user.telegramId, text).catch(() => {});
   }
+}
+
+/** Notify all approved players about upcoming game (24h or 1h). */
+export async function notifyUpcomingReminder(
+  api: Api,
+  game: { court: string; startsAt: Date; players: Array<{ status: string; user: { telegramId: string; language: string } }> },
+  key: "reminderUpcoming24h" | "reminderUpcoming1h"
+) {
+  const approved = game.players.filter((p) => p.status === "approved");
+  for (const gp of approved) {
+    const locale = (gp.user.language as Locale) || "en";
+    const court = getCourtLabel(game.court as "multi" | "orange" | "vardanyants", locale);
+    const time = game.startsAt.toLocaleString(toBcp47(locale), { dateStyle: "short", timeStyle: "short" });
+    const text = t(locale, key, { court, time });
+    await api.sendMessage(gp.user.telegramId, text).catch(() => {});
+  }
+}
+
+/** Notify game owner to close the game (1h after start or daily). */
+export async function notifyOwnerCloseReminder(
+  api: Api,
+  game: { court: string; startsAt: Date; creator: { telegramId: string; language: string } }
+) {
+  const locale = (game.creator.language as Locale) || "en";
+  const court = getCourtLabel(game.court as "multi" | "orange" | "vardanyants", locale);
+  const time = game.startsAt.toLocaleString(toBcp47(locale), { dateStyle: "short", timeStyle: "short" });
+  const text = t(locale, "reminderCloseGame", { court, time });
+  await api.sendMessage(game.creator.telegramId, text).catch(() => {});
 }

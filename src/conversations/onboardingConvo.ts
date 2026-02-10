@@ -20,11 +20,13 @@ async function waitLangCallback(conversation: Conversation<Ctx, Context>): Promi
 
   await cbCtx.answerCallbackQuery();
   const msg = cbCtx.callbackQuery?.message;
+
   if (msg && "message_id" in msg && cbCtx.chat?.id) {
     await cbCtx.api.editMessageReplyMarkup(cbCtx.chat.id, msg.message_id, {
       reply_markup: { inline_keyboard: [] },
     });
   }
+
   const data = cbCtx.callbackQuery?.data ?? "";
 
   if (data.startsWith("lang_")) {
@@ -43,11 +45,13 @@ async function waitSideCallback(
 
   await cbCtx.answerCallbackQuery();
   const msg = cbCtx.callbackQuery?.message;
+
   if (msg && "message_id" in msg && cbCtx.chat?.id) {
     await cbCtx.api.editMessageReplyMarkup(cbCtx.chat.id, msg.message_id, {
       reply_markup: { inline_keyboard: [] },
     });
   }
+
   const data = cbCtx.callbackQuery?.data ?? "";
 
   if (data === "side_left") {
@@ -74,11 +78,13 @@ async function waitRatingChoiceCallback(
 
   await cbCtx.answerCallbackQuery();
   const msg = cbCtx.callbackQuery?.message;
+
   if (msg && "message_id" in msg && cbCtx.chat?.id) {
     await cbCtx.api.editMessageReplyMarkup(cbCtx.chat.id, msg.message_id, {
       reply_markup: { inline_keyboard: [] },
     });
   }
+
   const data = cbCtx.callbackQuery?.data ?? "";
 
   if (data === "rating_know") {
@@ -178,11 +184,13 @@ export async function onboardingConvo(conversation: Conversation<Ctx, Context>, 
 
       await qCtx.answerCallbackQuery();
       const qMsg = qCtx.callbackQuery?.message;
+
       if (qMsg && "message_id" in qMsg && qCtx.chat?.id) {
         await qCtx.api.editMessageReplyMarkup(qCtx.chat.id, qMsg.message_id, {
           reply_markup: { inline_keyboard: [] },
         });
       }
+
       const data = qCtx.callbackQuery?.data ?? "";
       const match = data.match(/^q_(\d+)_(\d+)$/);
 

@@ -50,11 +50,6 @@ export type Game = Prisma.GameModel
  */
 export type GamePlayer = Prisma.GamePlayerModel
 /**
- * Model Court
- * 
- */
-export type Court = Prisma.CourtModel
-/**
  * Model User
  * 
  */

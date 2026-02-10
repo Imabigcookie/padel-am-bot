@@ -54,6 +54,11 @@ const hy: Record<string, string> = {
   team1: "Թիմ 1",
   team2: "Թիմ 2",
   noGames: "Խաղեր դեռ нет։",
+  myGamesChooseGroup: "Ձեր խաղերը (ըստ կարգավիճակի)։ Ընտրեք խումբ:",
+  myGamesPageOf: "Էջ {page} / {total}",
+  myGamesBack: "← Խմբեր",
+  myGamesPrev: "← Նախորդ",
+  myGamesNext: "Հաջորդ →",
   cancel: "Չեղարկել",
   statusCreated: "Ստեղծված",
   statusInProgress: "Ընթացքում",
@@ -67,6 +72,9 @@ const hy: Record<string, string> = {
   courtMulti: "Մուլտի",
   courtOrange: "Օրանժ",
   courtVardanyants: "Վարդանյանց",
+  reminderUpcoming24h: "Հիշեցում: 24 ժամից խաղ կա — {court}, {time}.",
+  reminderUpcoming1h: "Հիշեցում: Խաղը մոտ 1 ժամից — {court}, {time}.",
+  reminderCloseGame: "Խաղը փակեք (մուտքագրեք հաշիվ կամ փակեք առանց հաշվի), եթե արդեն խաղացել եք: {court}, {time}.",
 };
 
 export default hy;

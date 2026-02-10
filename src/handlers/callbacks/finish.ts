@@ -65,6 +65,7 @@ export async function handleFinishCallback(
     if (!(await gameService.isGameCreator(gameId, userId))) return false;
 
     const game = await gameService.getGameById(gameId);
+
     if (!game || game.status === "finished") return false;
 
     await notifications.notifyGameCancelled(ctx.api, game);

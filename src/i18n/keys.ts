@@ -54,6 +54,11 @@ export const T = {
   team1: "team1",
   team2: "team2",
   noGames: "noGames",
+  myGamesChooseGroup: "myGamesChooseGroup",
+  myGamesPageOf: "myGamesPageOf",
+  myGamesBack: "myGamesBack",
+  myGamesPrev: "myGamesPrev",
+  myGamesNext: "myGamesNext",
   cancel: "cancel",
   profileInfo: "profileInfo",
   statusCreated: "statusCreated",
@@ -66,6 +71,9 @@ export const T = {
   courtMulti: "courtMulti",
   courtOrange: "courtOrange",
   courtVardanyants: "courtVardanyants",
+  reminderUpcoming24h: "reminderUpcoming24h",
+  reminderUpcoming1h: "reminderUpcoming1h",
+  reminderCloseGame: "reminderCloseGame",
 } as const;
 
 export type Locale = "en" | "ru" | "hy";

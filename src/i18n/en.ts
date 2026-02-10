@@ -53,6 +53,11 @@ const en: Record<string, string> = {
   team1: "Team 1",
   team2: "Team 2",
   noGames: "No games yet.",
+  myGamesChooseGroup: "Your games (grouped by status). Choose a group:",
+  myGamesPageOf: "Page {page} of {total}",
+  myGamesBack: "← Back to groups",
+  myGamesPrev: "← Prev",
+  myGamesNext: "Next →",
   cancel: "Cancel",
   statusCreated: "Created",
   statusInProgress: "In progress",
@@ -66,6 +71,9 @@ const en: Record<string, string> = {
   courtMulti: "Multi",
   courtOrange: "Orange",
   courtVardanyants: "Vardanyants",
+  reminderUpcoming24h: "Reminder: You have a game in 24 hours — {court}, {time}.",
+  reminderUpcoming1h: "Reminder: Your game starts in about 1 hour — {court}, {time}.",
+  reminderCloseGame: "Please close this game (enter score or close without score) if it already happened: {court}, {time}.",
 };
 
 export default en;

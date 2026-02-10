@@ -36,33 +36,41 @@ export type GameSumAggregateOutputType = {
 
 export type GameMinAggregateOutputType = {
   id: string | null
-  courtId: string | null
+  court: $Enums.Court | null
   creatorId: string | null
   startsAt: Date | null
   durationMinutes: number | null
   status: string | null
   team1Score: string | null
   team2Score: string | null
+  reminderUpcoming24hSentAt: Date | null
+  reminderUpcoming1hSentAt: Date | null
+  reminderClose1hSentAt: Date | null
+  lastCloseReminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type GameMaxAggregateOutputType = {
   id: string | null
-  courtId: string | null
+  court: $Enums.Court | null
   creatorId: string | null
   startsAt: Date | null
   durationMinutes: number | null
   status: string | null
   team1Score: string | null
   team2Score: string | null
+  reminderUpcoming24hSentAt: Date | null
+  reminderUpcoming1hSentAt: Date | null
+  reminderClose1hSentAt: Date | null
+  lastCloseReminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type GameCountAggregateOutputType = {
   id: number
-  courtId: number
+  court: number
   creatorId: number
   startsAt: number
   durationMinutes: number
@@ -70,6 +78,10 @@ export type GameCountAggregateOutputType = {
   team1Score: number
   team2Score: number
   ratingSnapshot: number
+  reminderUpcoming24hSentAt: number
+  reminderUpcoming1hSentAt: number
+  reminderClose1hSentAt: number
+  lastCloseReminderSentAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -86,33 +98,41 @@ export type GameSumAggregateInputType = {
 
 export type GameMinAggregateInputType = {
   id?: true
-  courtId?: true
+  court?: true
   creatorId?: true
   startsAt?: true
   durationMinutes?: true
   status?: true
   team1Score?: true
   team2Score?: true
+  reminderUpcoming24hSentAt?: true
+  reminderUpcoming1hSentAt?: true
+  reminderClose1hSentAt?: true
+  lastCloseReminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type GameMaxAggregateInputType = {
   id?: true
-  courtId?: true
+  court?: true
   creatorId?: true
   startsAt?: true
   durationMinutes?: true
   status?: true
   team1Score?: true
   team2Score?: true
+  reminderUpcoming24hSentAt?: true
+  reminderUpcoming1hSentAt?: true
+  reminderClose1hSentAt?: true
+  lastCloseReminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type GameCountAggregateInputType = {
   id?: true
-  courtId?: true
+  court?: true
   creatorId?: true
   startsAt?: true
   durationMinutes?: true
@@ -120,6 +140,10 @@ export type GameCountAggregateInputType = {
   team1Score?: true
   team2Score?: true
   ratingSnapshot?: true
+  reminderUpcoming24hSentAt?: true
+  reminderUpcoming1hSentAt?: true
+  reminderClose1hSentAt?: true
+  lastCloseReminderSentAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -213,7 +237,7 @@ export type GameGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type GameGroupByOutputType = {
   id: string
-  courtId: string
+  court: $Enums.Court
   creatorId: string
   startsAt: Date
   durationMinutes: number
@@ -221,6 +245,10 @@ export type GameGroupByOutputType = {
   team1Score: string | null
   team2Score: string | null
   ratingSnapshot: runtime.JsonValue | null
+  reminderUpcoming24hSentAt: Date | null
+  reminderUpcoming1hSentAt: Date | null
+  reminderClose1hSentAt: Date | null
+  lastCloseReminderSentAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: GameCountAggregateOutputType | null
@@ -250,7 +278,7 @@ export type GameWhereInput = {
   OR?: Prisma.GameWhereInput[]
   NOT?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
   id?: Prisma.StringFilter<"Game"> | string
-  courtId?: Prisma.StringFilter<"Game"> | string
+  court?: Prisma.EnumCourtFilter<"Game"> | $Enums.Court
   creatorId?: Prisma.StringFilter<"Game"> | string
   startsAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   durationMinutes?: Prisma.IntFilter<"Game"> | number
@@ -258,16 +286,19 @@ export type GameWhereInput = {
   team1Score?: Prisma.StringNullableFilter<"Game"> | string | null
   team2Score?: Prisma.StringNullableFilter<"Game"> | string | null
   ratingSnapshot?: Prisma.JsonNullableFilter<"Game">
+  reminderUpcoming24hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderClose1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  lastCloseReminderSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Game"> | Date | string
-  court?: Prisma.XOR<Prisma.CourtScalarRelationFilter, Prisma.CourtWhereInput>
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   players?: Prisma.GamePlayerListRelationFilter
 }
 
 export type GameOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  courtId?: Prisma.SortOrder
+  court?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -275,9 +306,12 @@ export type GameOrderByWithRelationInput = {
   team1Score?: Prisma.SortOrderInput | Prisma.SortOrder
   team2Score?: Prisma.SortOrderInput | Prisma.SortOrder
   ratingSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderUpcoming24hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderUpcoming1hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderClose1hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastCloseReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  court?: Prisma.CourtOrderByWithRelationInput
   creator?: Prisma.UserOrderByWithRelationInput
   players?: Prisma.GamePlayerOrderByRelationAggregateInput
 }
@@ -287,7 +321,7 @@ export type GameWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
   OR?: Prisma.GameWhereInput[]
   NOT?: Prisma.GameWhereInput | Prisma.GameWhereInput[]
-  courtId?: Prisma.StringFilter<"Game"> | string
+  court?: Prisma.EnumCourtFilter<"Game"> | $Enums.Court
   creatorId?: Prisma.StringFilter<"Game"> | string
   startsAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   durationMinutes?: Prisma.IntFilter<"Game"> | number
@@ -295,16 +329,19 @@ export type GameWhereUniqueInput = Prisma.AtLeast<{
   team1Score?: Prisma.StringNullableFilter<"Game"> | string | null
   team2Score?: Prisma.StringNullableFilter<"Game"> | string | null
   ratingSnapshot?: Prisma.JsonNullableFilter<"Game">
+  reminderUpcoming24hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderClose1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  lastCloseReminderSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Game"> | Date | string
-  court?: Prisma.XOR<Prisma.CourtScalarRelationFilter, Prisma.CourtWhereInput>
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   players?: Prisma.GamePlayerListRelationFilter
 }, "id">
 
 export type GameOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  courtId?: Prisma.SortOrder
+  court?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -312,6 +349,10 @@ export type GameOrderByWithAggregationInput = {
   team1Score?: Prisma.SortOrderInput | Prisma.SortOrder
   team2Score?: Prisma.SortOrderInput | Prisma.SortOrder
   ratingSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderUpcoming24hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderUpcoming1hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderClose1hSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastCloseReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.GameCountOrderByAggregateInput
@@ -326,7 +367,7 @@ export type GameScalarWhereWithAggregatesInput = {
   OR?: Prisma.GameScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GameScalarWhereWithAggregatesInput | Prisma.GameScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Game"> | string
-  courtId?: Prisma.StringWithAggregatesFilter<"Game"> | string
+  court?: Prisma.EnumCourtWithAggregatesFilter<"Game"> | $Enums.Court
   creatorId?: Prisma.StringWithAggregatesFilter<"Game"> | string
   startsAt?: Prisma.DateTimeWithAggregatesFilter<"Game"> | Date | string
   durationMinutes?: Prisma.IntWithAggregatesFilter<"Game"> | number
@@ -334,28 +375,36 @@ export type GameScalarWhereWithAggregatesInput = {
   team1Score?: Prisma.StringNullableWithAggregatesFilter<"Game"> | string | null
   team2Score?: Prisma.StringNullableWithAggregatesFilter<"Game"> | string | null
   ratingSnapshot?: Prisma.JsonNullableWithAggregatesFilter<"Game">
+  reminderUpcoming24hSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Game"> | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Game"> | Date | string | null
+  reminderClose1hSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Game"> | Date | string | null
+  lastCloseReminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Game"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Game"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Game"> | Date | string
 }
 
 export type GameCreateInput = {
   id?: string
+  court: $Enums.Court
   startsAt: Date | string
   durationMinutes: number
   status: string
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  court: Prisma.CourtCreateNestedOneWithoutGameInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedGamesInput
   players?: Prisma.GamePlayerCreateNestedManyWithoutGameInput
 }
 
 export type GameUncheckedCreateInput = {
   id?: string
-  courtId: string
+  court: $Enums.Court
   creatorId: string
   startsAt: Date | string
   durationMinutes: number
@@ -363,6 +412,10 @@ export type GameUncheckedCreateInput = {
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.GamePlayerUncheckedCreateNestedManyWithoutGameInput
@@ -370,22 +423,26 @@ export type GameUncheckedCreateInput = {
 
 export type GameUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  court?: Prisma.CourtUpdateOneRequiredWithoutGameNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedGamesNestedInput
   players?: Prisma.GamePlayerUpdateManyWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  courtId?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -393,6 +450,10 @@ export type GameUncheckedUpdateInput = {
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.GamePlayerUncheckedUpdateManyWithoutGameNestedInput
@@ -400,7 +461,7 @@ export type GameUncheckedUpdateInput = {
 
 export type GameCreateManyInput = {
   id?: string
-  courtId: string
+  court: $Enums.Court
   creatorId: string
   startsAt: Date | string
   durationMinutes: number
@@ -408,25 +469,34 @@ export type GameCreateManyInput = {
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type GameUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type GameUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  courtId?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -434,13 +504,17 @@ export type GameUncheckedUpdateManyInput = {
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type GameCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  courtId?: Prisma.SortOrder
+  court?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -448,6 +522,10 @@ export type GameCountOrderByAggregateInput = {
   team1Score?: Prisma.SortOrder
   team2Score?: Prisma.SortOrder
   ratingSnapshot?: Prisma.SortOrder
+  reminderUpcoming24hSentAt?: Prisma.SortOrder
+  reminderUpcoming1hSentAt?: Prisma.SortOrder
+  reminderClose1hSentAt?: Prisma.SortOrder
+  lastCloseReminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -458,26 +536,34 @@ export type GameAvgOrderByAggregateInput = {
 
 export type GameMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  courtId?: Prisma.SortOrder
+  court?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   team1Score?: Prisma.SortOrder
   team2Score?: Prisma.SortOrder
+  reminderUpcoming24hSentAt?: Prisma.SortOrder
+  reminderUpcoming1hSentAt?: Prisma.SortOrder
+  reminderClose1hSentAt?: Prisma.SortOrder
+  lastCloseReminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type GameMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  courtId?: Prisma.SortOrder
+  court?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   team1Score?: Prisma.SortOrder
   team2Score?: Prisma.SortOrder
+  reminderUpcoming24hSentAt?: Prisma.SortOrder
+  reminderUpcoming1hSentAt?: Prisma.SortOrder
+  reminderClose1hSentAt?: Prisma.SortOrder
+  lastCloseReminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -505,6 +591,10 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type EnumCourtFieldUpdateOperationsInput = {
+  set?: $Enums.Court
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -521,6 +611,10 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type GameCreateNestedOneWithoutPlayersInput = {
   create?: Prisma.XOR<Prisma.GameCreateWithoutPlayersInput, Prisma.GameUncheckedCreateWithoutPlayersInput>
   connectOrCreate?: Prisma.GameCreateOrConnectWithoutPlayersInput
@@ -533,48 +627,6 @@ export type GameUpdateOneRequiredWithoutPlayersNestedInput = {
   upsert?: Prisma.GameUpsertWithoutPlayersInput
   connect?: Prisma.GameWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.GameUpdateToOneWithWhereWithoutPlayersInput, Prisma.GameUpdateWithoutPlayersInput>, Prisma.GameUncheckedUpdateWithoutPlayersInput>
-}
-
-export type GameCreateNestedManyWithoutCourtInput = {
-  create?: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput> | Prisma.GameCreateWithoutCourtInput[] | Prisma.GameUncheckedCreateWithoutCourtInput[]
-  connectOrCreate?: Prisma.GameCreateOrConnectWithoutCourtInput | Prisma.GameCreateOrConnectWithoutCourtInput[]
-  createMany?: Prisma.GameCreateManyCourtInputEnvelope
-  connect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-}
-
-export type GameUncheckedCreateNestedManyWithoutCourtInput = {
-  create?: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput> | Prisma.GameCreateWithoutCourtInput[] | Prisma.GameUncheckedCreateWithoutCourtInput[]
-  connectOrCreate?: Prisma.GameCreateOrConnectWithoutCourtInput | Prisma.GameCreateOrConnectWithoutCourtInput[]
-  createMany?: Prisma.GameCreateManyCourtInputEnvelope
-  connect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-}
-
-export type GameUpdateManyWithoutCourtNestedInput = {
-  create?: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput> | Prisma.GameCreateWithoutCourtInput[] | Prisma.GameUncheckedCreateWithoutCourtInput[]
-  connectOrCreate?: Prisma.GameCreateOrConnectWithoutCourtInput | Prisma.GameCreateOrConnectWithoutCourtInput[]
-  upsert?: Prisma.GameUpsertWithWhereUniqueWithoutCourtInput | Prisma.GameUpsertWithWhereUniqueWithoutCourtInput[]
-  createMany?: Prisma.GameCreateManyCourtInputEnvelope
-  set?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  disconnect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  delete?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  connect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  update?: Prisma.GameUpdateWithWhereUniqueWithoutCourtInput | Prisma.GameUpdateWithWhereUniqueWithoutCourtInput[]
-  updateMany?: Prisma.GameUpdateManyWithWhereWithoutCourtInput | Prisma.GameUpdateManyWithWhereWithoutCourtInput[]
-  deleteMany?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
-}
-
-export type GameUncheckedUpdateManyWithoutCourtNestedInput = {
-  create?: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput> | Prisma.GameCreateWithoutCourtInput[] | Prisma.GameUncheckedCreateWithoutCourtInput[]
-  connectOrCreate?: Prisma.GameCreateOrConnectWithoutCourtInput | Prisma.GameCreateOrConnectWithoutCourtInput[]
-  upsert?: Prisma.GameUpsertWithWhereUniqueWithoutCourtInput | Prisma.GameUpsertWithWhereUniqueWithoutCourtInput[]
-  createMany?: Prisma.GameCreateManyCourtInputEnvelope
-  set?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  disconnect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  delete?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  connect?: Prisma.GameWhereUniqueInput | Prisma.GameWhereUniqueInput[]
-  update?: Prisma.GameUpdateWithWhereUniqueWithoutCourtInput | Prisma.GameUpdateWithWhereUniqueWithoutCourtInput[]
-  updateMany?: Prisma.GameUpdateManyWithWhereWithoutCourtInput | Prisma.GameUpdateManyWithWhereWithoutCourtInput[]
-  deleteMany?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
 }
 
 export type GameCreateNestedManyWithoutCreatorInput = {
@@ -621,21 +673,25 @@ export type GameUncheckedUpdateManyWithoutCreatorNestedInput = {
 
 export type GameCreateWithoutPlayersInput = {
   id?: string
+  court: $Enums.Court
   startsAt: Date | string
   durationMinutes: number
   status: string
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  court: Prisma.CourtCreateNestedOneWithoutGameInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedGamesInput
 }
 
 export type GameUncheckedCreateWithoutPlayersInput = {
   id?: string
-  courtId: string
+  court: $Enums.Court
   creatorId: string
   startsAt: Date | string
   durationMinutes: number
@@ -643,6 +699,10 @@ export type GameUncheckedCreateWithoutPlayersInput = {
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -665,21 +725,25 @@ export type GameUpdateToOneWithWhereWithoutPlayersInput = {
 
 export type GameUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  court?: Prisma.CourtUpdateOneRequiredWithoutGameNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedGamesNestedInput
 }
 
 export type GameUncheckedUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  courtId?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -687,104 +751,45 @@ export type GameUncheckedUpdateWithoutPlayersInput = {
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type GameCreateWithoutCourtInput = {
-  id?: string
-  startsAt: Date | string
-  durationMinutes: number
-  status: string
-  team1Score?: string | null
-  team2Score?: string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  creator: Prisma.UserCreateNestedOneWithoutCreatedGamesInput
-  players?: Prisma.GamePlayerCreateNestedManyWithoutGameInput
-}
-
-export type GameUncheckedCreateWithoutCourtInput = {
-  id?: string
-  creatorId: string
-  startsAt: Date | string
-  durationMinutes: number
-  status: string
-  team1Score?: string | null
-  team2Score?: string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  players?: Prisma.GamePlayerUncheckedCreateNestedManyWithoutGameInput
-}
-
-export type GameCreateOrConnectWithoutCourtInput = {
-  where: Prisma.GameWhereUniqueInput
-  create: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput>
-}
-
-export type GameCreateManyCourtInputEnvelope = {
-  data: Prisma.GameCreateManyCourtInput | Prisma.GameCreateManyCourtInput[]
-  skipDuplicates?: boolean
-}
-
-export type GameUpsertWithWhereUniqueWithoutCourtInput = {
-  where: Prisma.GameWhereUniqueInput
-  update: Prisma.XOR<Prisma.GameUpdateWithoutCourtInput, Prisma.GameUncheckedUpdateWithoutCourtInput>
-  create: Prisma.XOR<Prisma.GameCreateWithoutCourtInput, Prisma.GameUncheckedCreateWithoutCourtInput>
-}
-
-export type GameUpdateWithWhereUniqueWithoutCourtInput = {
-  where: Prisma.GameWhereUniqueInput
-  data: Prisma.XOR<Prisma.GameUpdateWithoutCourtInput, Prisma.GameUncheckedUpdateWithoutCourtInput>
-}
-
-export type GameUpdateManyWithWhereWithoutCourtInput = {
-  where: Prisma.GameScalarWhereInput
-  data: Prisma.XOR<Prisma.GameUpdateManyMutationInput, Prisma.GameUncheckedUpdateManyWithoutCourtInput>
-}
-
-export type GameScalarWhereInput = {
-  AND?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
-  OR?: Prisma.GameScalarWhereInput[]
-  NOT?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
-  id?: Prisma.StringFilter<"Game"> | string
-  courtId?: Prisma.StringFilter<"Game"> | string
-  creatorId?: Prisma.StringFilter<"Game"> | string
-  startsAt?: Prisma.DateTimeFilter<"Game"> | Date | string
-  durationMinutes?: Prisma.IntFilter<"Game"> | number
-  status?: Prisma.StringFilter<"Game"> | string
-  team1Score?: Prisma.StringNullableFilter<"Game"> | string | null
-  team2Score?: Prisma.StringNullableFilter<"Game"> | string | null
-  ratingSnapshot?: Prisma.JsonNullableFilter<"Game">
-  createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Game"> | Date | string
-}
-
 export type GameCreateWithoutCreatorInput = {
   id?: string
+  court: $Enums.Court
   startsAt: Date | string
   durationMinutes: number
   status: string
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  court: Prisma.CourtCreateNestedOneWithoutGameInput
   players?: Prisma.GamePlayerCreateNestedManyWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutCreatorInput = {
   id?: string
-  courtId: string
+  court: $Enums.Court
   startsAt: Date | string
   durationMinutes: number
   status: string
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.GamePlayerUncheckedCreateNestedManyWithoutGameInput
@@ -816,96 +821,75 @@ export type GameUpdateManyWithWhereWithoutCreatorInput = {
   data: Prisma.XOR<Prisma.GameUpdateManyMutationInput, Prisma.GameUncheckedUpdateManyWithoutCreatorInput>
 }
 
-export type GameCreateManyCourtInput = {
-  id?: string
-  creatorId: string
-  startsAt: Date | string
-  durationMinutes: number
-  status: string
-  team1Score?: string | null
-  team2Score?: string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type GameUpdateWithoutCourtInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedGamesNestedInput
-  players?: Prisma.GamePlayerUpdateManyWithoutGameNestedInput
-}
-
-export type GameUncheckedUpdateWithoutCourtInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  players?: Prisma.GamePlayerUncheckedUpdateManyWithoutGameNestedInput
-}
-
-export type GameUncheckedUpdateManyWithoutCourtInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
-  team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type GameScalarWhereInput = {
+  AND?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
+  OR?: Prisma.GameScalarWhereInput[]
+  NOT?: Prisma.GameScalarWhereInput | Prisma.GameScalarWhereInput[]
+  id?: Prisma.StringFilter<"Game"> | string
+  court?: Prisma.EnumCourtFilter<"Game"> | $Enums.Court
+  creatorId?: Prisma.StringFilter<"Game"> | string
+  startsAt?: Prisma.DateTimeFilter<"Game"> | Date | string
+  durationMinutes?: Prisma.IntFilter<"Game"> | number
+  status?: Prisma.StringFilter<"Game"> | string
+  team1Score?: Prisma.StringNullableFilter<"Game"> | string | null
+  team2Score?: Prisma.StringNullableFilter<"Game"> | string | null
+  ratingSnapshot?: Prisma.JsonNullableFilter<"Game">
+  reminderUpcoming24hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  reminderClose1hSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  lastCloseReminderSentAt?: Prisma.DateTimeNullableFilter<"Game"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Game"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Game"> | Date | string
 }
 
 export type GameCreateManyCreatorInput = {
   id?: string
-  courtId: string
+  court: $Enums.Court
   startsAt: Date | string
   durationMinutes: number
   status: string
   team1Score?: string | null
   team2Score?: string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Date | string | null
+  reminderUpcoming1hSentAt?: Date | string | null
+  reminderClose1hSentAt?: Date | string | null
+  lastCloseReminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type GameUpdateWithoutCreatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  court?: Prisma.CourtUpdateOneRequiredWithoutGameNestedInput
   players?: Prisma.GamePlayerUpdateManyWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutCreatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  courtId?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.GamePlayerUncheckedUpdateManyWithoutGameNestedInput
@@ -913,13 +897,17 @@ export type GameUncheckedUpdateWithoutCreatorInput = {
 
 export type GameUncheckedUpdateManyWithoutCreatorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  courtId?: Prisma.StringFieldUpdateOperationsInput | string
+  court?: Prisma.EnumCourtFieldUpdateOperationsInput | $Enums.Court
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   team1Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   team2Score?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ratingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  reminderUpcoming24hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderUpcoming1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderClose1hSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCloseReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -957,7 +945,7 @@ export type GameCountOutputTypeCountPlayersArgs<ExtArgs extends runtime.Types.Ex
 
 export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  courtId?: boolean
+  court?: boolean
   creatorId?: boolean
   startsAt?: boolean
   durationMinutes?: boolean
@@ -965,9 +953,12 @@ export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   team1Score?: boolean
   team2Score?: boolean
   ratingSnapshot?: boolean
+  reminderUpcoming24hSentAt?: boolean
+  reminderUpcoming1hSentAt?: boolean
+  reminderClose1hSentAt?: boolean
+  lastCloseReminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   players?: boolean | Prisma.Game$playersArgs<ExtArgs>
   _count?: boolean | Prisma.GameCountOutputTypeDefaultArgs<ExtArgs>
@@ -975,7 +966,7 @@ export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type GameSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  courtId?: boolean
+  court?: boolean
   creatorId?: boolean
   startsAt?: boolean
   durationMinutes?: boolean
@@ -983,15 +974,18 @@ export type GameSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   team1Score?: boolean
   team2Score?: boolean
   ratingSnapshot?: boolean
+  reminderUpcoming24hSentAt?: boolean
+  reminderUpcoming1hSentAt?: boolean
+  reminderClose1hSentAt?: boolean
+  lastCloseReminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["game"]>
 
 export type GameSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  courtId?: boolean
+  court?: boolean
   creatorId?: boolean
   startsAt?: boolean
   durationMinutes?: boolean
@@ -999,15 +993,18 @@ export type GameSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   team1Score?: boolean
   team2Score?: boolean
   ratingSnapshot?: boolean
+  reminderUpcoming24hSentAt?: boolean
+  reminderUpcoming1hSentAt?: boolean
+  reminderClose1hSentAt?: boolean
+  lastCloseReminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["game"]>
 
 export type GameSelectScalar = {
   id?: boolean
-  courtId?: boolean
+  court?: boolean
   creatorId?: boolean
   startsAt?: boolean
   durationMinutes?: boolean
@@ -1015,36 +1012,36 @@ export type GameSelectScalar = {
   team1Score?: boolean
   team2Score?: boolean
   ratingSnapshot?: boolean
+  reminderUpcoming24hSentAt?: boolean
+  reminderUpcoming1hSentAt?: boolean
+  reminderClose1hSentAt?: boolean
+  lastCloseReminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "courtId" | "creatorId" | "startsAt" | "durationMinutes" | "status" | "team1Score" | "team2Score" | "ratingSnapshot" | "createdAt" | "updatedAt", ExtArgs["result"]["game"]>
+export type GameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "court" | "creatorId" | "startsAt" | "durationMinutes" | "status" | "team1Score" | "team2Score" | "ratingSnapshot" | "reminderUpcoming24hSentAt" | "reminderUpcoming1hSentAt" | "reminderClose1hSentAt" | "lastCloseReminderSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["game"]>
 export type GameInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   players?: boolean | Prisma.Game$playersArgs<ExtArgs>
   _count?: boolean | Prisma.GameCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GameIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type GameIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  court?: boolean | Prisma.CourtDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $GamePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Game"
   objects: {
-    court: Prisma.$CourtPayload<ExtArgs>
     creator: Prisma.$UserPayload<ExtArgs>
     players: Prisma.$GamePlayerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    courtId: string
+    court: $Enums.Court
     creatorId: string
     startsAt: Date
     durationMinutes: number
@@ -1052,6 +1049,10 @@ export type $GamePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     team1Score: string | null
     team2Score: string | null
     ratingSnapshot: runtime.JsonValue | null
+    reminderUpcoming24hSentAt: Date | null
+    reminderUpcoming1hSentAt: Date | null
+    reminderClose1hSentAt: Date | null
+    lastCloseReminderSentAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["game"]>
@@ -1448,7 +1449,6 @@ readonly fields: GameFieldRefs;
  */
 export interface Prisma__GameClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  court<T extends Prisma.CourtDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourtDefaultArgs<ExtArgs>>): Prisma.Prisma__CourtClient<runtime.Types.Result.GetResult<Prisma.$CourtPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   players<T extends Prisma.Game$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GamePlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1481,7 +1481,7 @@ export interface Prisma__GameClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface GameFieldRefs {
   readonly id: Prisma.FieldRef<"Game", 'String'>
-  readonly courtId: Prisma.FieldRef<"Game", 'String'>
+  readonly court: Prisma.FieldRef<"Game", 'Court'>
   readonly creatorId: Prisma.FieldRef<"Game", 'String'>
   readonly startsAt: Prisma.FieldRef<"Game", 'DateTime'>
   readonly durationMinutes: Prisma.FieldRef<"Game", 'Int'>
@@ -1489,6 +1489,10 @@ export interface GameFieldRefs {
   readonly team1Score: Prisma.FieldRef<"Game", 'String'>
   readonly team2Score: Prisma.FieldRef<"Game", 'String'>
   readonly ratingSnapshot: Prisma.FieldRef<"Game", 'Json'>
+  readonly reminderUpcoming24hSentAt: Prisma.FieldRef<"Game", 'DateTime'>
+  readonly reminderUpcoming1hSentAt: Prisma.FieldRef<"Game", 'DateTime'>
+  readonly reminderClose1hSentAt: Prisma.FieldRef<"Game", 'DateTime'>
+  readonly lastCloseReminderSentAt: Prisma.FieldRef<"Game", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Game", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Game", 'DateTime'>
 }

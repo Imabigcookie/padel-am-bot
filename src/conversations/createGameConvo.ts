@@ -1,5 +1,6 @@
 import type { Conversation } from "@grammyjs/conversations";
 import type { Context } from "grammy";
+import type { Court } from "../generated/prisma/enums.js";
 import { t, T } from "../i18n/index.js";
 import { getCourtLabel } from "../lib/courts.js";
 import type { BotContext } from "../context.js";
@@ -35,13 +36,13 @@ export async function createGameConvo(conversation: Conversation<Ctx, Context>, 
   }
 
   const locale = user.language as Locale;
-  const courts = await conversation.external(() => gameService.getCourts());
+  const courts = gameService.getCourts();
 
   await ctx.reply(t(locale, T.selectCourt), {
     reply_markup: {
       inline_keyboard: courts.map((c) => [
-        { text: getCourtLabel(c, locale), callback_data: `court_${c.id}` },
-      ])
+        { text: getCourtLabel(c, locale), callback_data: `court_${c}` },
+      ]),
     },
   });
 
@@ -51,16 +52,22 @@ export async function createGameConvo(conversation: Conversation<Ctx, Context>, 
 
   await courtCtx.answerCallbackQuery();
   const courtMsg = courtCtx.callbackQuery?.message;
+
   if (courtMsg && "message_id" in courtMsg && courtCtx.chat?.id) {
     await courtCtx.api.editMessageReplyMarkup(courtCtx.chat.id, courtMsg.message_id, {
       reply_markup: { inline_keyboard: [] },
     });
   }
+
   const courtData = courtCtx.callbackQuery?.data ?? "";
 
   if (!courtData.startsWith("court_")) return;
 
-  const courtId = courtData.replace("court_", "");
+  const courtValue = courtData.replace("court_", "");
+
+  if (!courts.includes(courtValue as Court)) return;
+
+  const court = courtValue as Court;
 
   await ctx.reply(t(locale, T.selectDuration), {
     reply_markup: {
@@ -77,11 +84,13 @@ export async function createGameConvo(conversation: Conversation<Ctx, Context>, 
 
   await durCtx.answerCallbackQuery();
   const durMsg = durCtx.callbackQuery?.message;
+
   if (durMsg && "message_id" in durMsg && durCtx.chat?.id) {
     await durCtx.api.editMessageReplyMarkup(durCtx.chat.id, durMsg.message_id, {
       reply_markup: { inline_keyboard: [] },
     });
   }
+
   const durData = durCtx.callbackQuery?.data ?? "";
 
   if (!durData.startsWith("dur_")) return;
@@ -134,7 +143,7 @@ export async function createGameConvo(conversation: Conversation<Ctx, Context>, 
 
   const gameId = await conversation.external(async () => {
     const game = await gameService.createGame({
-      courtId,
+      court,
       creatorId: user.id,
       startsAt,
       durationMinutes,

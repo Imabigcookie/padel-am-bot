@@ -53,6 +53,11 @@ const ru: Record<string, string> = {
   team1: "Команда 1",
   team2: "Команда 2",
   noGames: "Пока нет игр.",
+  myGamesChooseGroup: "Ваши игры по статусу. Выберите группу:",
+  myGamesPageOf: "Стр. {page} из {total}",
+  myGamesBack: "← К группам",
+  myGamesPrev: "← Назад",
+  myGamesNext: "Далее →",
   cancel: "Отмена",
   statusCreated: "Создана",
   statusInProgress: "Идёт",
@@ -66,6 +71,9 @@ const ru: Record<string, string> = {
   courtMulti: "Мульти",
   courtOrange: "Оранж",
   courtVardanyants: "Варданянц",
+  reminderUpcoming24h: "Напоминание: через 24 часа у вас игра — {court}, {time}.",
+  reminderUpcoming1h: "Напоминание: игра через ~1 час — {court}, {time}.",
+  reminderCloseGame: "Закройте игру (введите счёт или закройте без счёта), если она уже прошла: {court}, {time}.",
 };
 
 export default ru;

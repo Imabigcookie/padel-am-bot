@@ -7,21 +7,30 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Court {
+  multi
+  orange
+  vardanyants
+}
+
 model Game {
-  id              String       @id @default(cuid())
-  courtId         String
-  creatorId       String
-  startsAt        DateTime
-  durationMinutes Int
-  status          String
-  team1Score      String?
-  team2Score      String?
-  ratingSnapshot  Json?
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
-  court           Court        @relation(fields: [courtId], references: [id])
-  creator         User         @relation("GameCreator", fields: [creatorId], references: [id])
-  players         GamePlayer[]
+  id                        String    @id @default(cuid())
+  court                     Court
+  creatorId                 String
+  startsAt                  DateTime
+  durationMinutes           Int
+  status                    String
+  team1Score                String?
+  team2Score                String?
+  ratingSnapshot            Json?
+  reminderUpcoming24hSentAt DateTime?
+  reminderUpcoming1hSentAt   DateTime?
+  reminderClose1hSentAt      DateTime?
+  lastCloseReminderSentAt   DateTime?
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+  creator                   User       @relation("GameCreator", fields: [creatorId], references: [id])
+  players                   GamePlayer[]
 }
 
 model GamePlayer {
@@ -38,14 +47,6 @@ model GamePlayer {
   @@unique([gameId, userId])
   @@index([gameId])
   @@index([userId])
-}
-
-model Court {
-  id    String @id @default(cuid())
-  name  String
-  slug  String @unique
-  order Int    @default(0)
-  Game  Game[]
 }
 
 model User {

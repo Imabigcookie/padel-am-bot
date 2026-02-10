@@ -53,7 +53,6 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Game: 'Game',
   GamePlayer: 'GamePlayer',
-  Court: 'Court',
   User: 'User'
 } as const
 
@@ -75,7 +74,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const GameScalarFieldEnum = {
   id: 'id',
-  courtId: 'courtId',
+  court: 'court',
   creatorId: 'creatorId',
   startsAt: 'startsAt',
   durationMinutes: 'durationMinutes',
@@ -83,6 +82,10 @@ export const GameScalarFieldEnum = {
   team1Score: 'team1Score',
   team2Score: 'team2Score',
   ratingSnapshot: 'ratingSnapshot',
+  reminderUpcoming24hSentAt: 'reminderUpcoming24hSentAt',
+  reminderUpcoming1hSentAt: 'reminderUpcoming1hSentAt',
+  reminderClose1hSentAt: 'reminderClose1hSentAt',
+  lastCloseReminderSentAt: 'lastCloseReminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -101,16 +104,6 @@ export const GamePlayerScalarFieldEnum = {
 } as const
 
 export type GamePlayerScalarFieldEnum = (typeof GamePlayerScalarFieldEnum)[keyof typeof GamePlayerScalarFieldEnum]
-
-
-export const CourtScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  slug: 'slug',
-  order: 'order'
-} as const
-
-export type CourtScalarFieldEnum = (typeof CourtScalarFieldEnum)[keyof typeof CourtScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

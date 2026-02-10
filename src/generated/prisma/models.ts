@@ -10,6 +10,5 @@
  */
 export type * from './models/Game'
 export type * from './models/GamePlayer'
-export type * from './models/Court'
 export type * from './models/User'
 export type * from './commonInputTypes'

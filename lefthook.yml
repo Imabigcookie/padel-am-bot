@@ -1,0 +1,9 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: eslint
+      run: npm run lint
+    - name: tsc
+      run: npx tsc --noEmit
+    - name: test
+      run: npm run test

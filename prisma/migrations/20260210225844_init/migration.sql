@@ -1,7 +1,10 @@
+-- CreateEnum
+CREATE TYPE "Court" AS ENUM ('multi', 'orange', 'vardanyants');
+
 -- CreateTable
 CREATE TABLE "Game" (
     "id" TEXT NOT NULL,
-    "courtId" TEXT NOT NULL,
+    "court" "Court" NOT NULL,
     "creatorId" TEXT NOT NULL,
     "startsAt" TIMESTAMP(3) NOT NULL,
     "durationMinutes" INTEGER NOT NULL,
@@ -26,16 +29,6 @@ CREATE TABLE "GamePlayer" (
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "GamePlayer_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Court" (
-    "id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "order" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "Court_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -65,13 +58,7 @@ CREATE INDEX "GamePlayer_userId_idx" ON "GamePlayer"("userId");
 CREATE UNIQUE INDEX "GamePlayer_gameId_userId_key" ON "GamePlayer"("gameId", "userId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Court_slug_key" ON "Court"("slug");
-
--- CreateIndex
 CREATE UNIQUE INDEX "User_telegramId_key" ON "User"("telegramId");
-
--- AddForeignKey
-ALTER TABLE "Game" ADD CONSTRAINT "Game_courtId_fkey" FOREIGN KEY ("courtId") REFERENCES "Court"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Game" ADD CONSTRAINT "Game_creatorId_fkey" FOREIGN KEY ("creatorId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

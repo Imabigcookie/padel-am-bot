@@ -2,13 +2,16 @@ import * as userService from "../../services/user.js";
 import { getLocale } from "../../lib/locale.js";
 import type { BotContext } from "../../context.js";
 import type { Locale } from "../../lib/locale.js";
+import type { User } from "../../generated/prisma/client.js";
 import { handleJoinCallback } from "./join.js";
 import { handleFinishCallback } from "./finish.js";
 import { handleApproveRejectCallback } from "./approveReject.js";
 import { handleSettingsCallback } from "./settings.js";
+import { handleMyGamesCallback } from "./myGames.js";
 
 function clearInlineKeyboard(ctx: BotContext): void {
   const msg = ctx.callbackQuery?.message;
+
   if (msg && "message_id" in msg && ctx.chat?.id) {
     ctx.api
       .editMessageReplyMarkup(ctx.chat.id, msg.message_id, {
@@ -17,6 +20,73 @@ function clearInlineKeyboard(ctx: BotContext): void {
       .catch(() => {});
   }
 }
+
+type CallbackHandler = (
+  ctx: BotContext,
+  data: string,
+  locale: Locale,
+  user: User | null
+) => Promise<boolean>;
+
+async function trySettings(
+  ctx: BotContext,
+  data: string,
+  locale: Locale,
+  user: User | null
+): Promise<boolean> {
+  if (!user) return false;
+
+  return handleSettingsCallback(ctx, data, locale);
+}
+
+async function tryMyGames(
+  ctx: BotContext,
+  data: string,
+  _locale: Locale,
+  user: User | null
+): Promise<boolean> {
+  if (!user) return false;
+
+  return handleMyGamesCallback(ctx, data);
+}
+
+async function tryJoin(
+  ctx: BotContext,
+  data: string,
+  locale: Locale,
+  user: User | null
+): Promise<boolean> {
+  if (!user) return false;
+
+  return handleJoinCallback(ctx, data, locale, user);
+}
+
+async function tryApproveReject(
+  ctx: BotContext,
+  data: string,
+  locale: Locale
+): Promise<boolean> {
+  return handleApproveRejectCallback(ctx, data, locale);
+}
+
+async function tryFinish(
+  ctx: BotContext,
+  data: string,
+  locale: Locale,
+  user: User | null
+): Promise<boolean> {
+  if (!user) return false;
+
+  return handleFinishCallback(ctx, data, locale, user.id);
+}
+
+const CALLBACK_HANDLERS: CallbackHandler[] = [
+  trySettings,
+  tryMyGames,
+  tryJoin,
+  (ctx, data, locale, _user) => tryApproveReject(ctx, data, locale),
+  tryFinish,
+];
 
 export async function handleCallbacks(ctx: BotContext): Promise<void> {
   const data = ctx.callbackQuery?.data;
@@ -28,23 +98,13 @@ export async function handleCallbacks(ctx: BotContext): Promise<void> {
   const user = await userService.getUserByTelegramId(String(ctx.from?.id));
   const locale: Locale = user ? getLocale(user) : "en";
 
-  if (user && (await handleSettingsCallback(ctx, data, locale))) {
-    clearInlineKeyboard(ctx);
-    return;
-  }
+  for (const handler of CALLBACK_HANDLERS) {
+    const handled = await handler(ctx, data, locale, user);
 
-  if (user && (await handleJoinCallback(ctx, data, locale, user))) {
-    clearInlineKeyboard(ctx);
-    return;
-  }
+    if (handled) {
+      clearInlineKeyboard(ctx);
 
-  if (await handleApproveRejectCallback(ctx, data, locale)) {
-    clearInlineKeyboard(ctx);
-    return;
-  }
-
-  if (user && (await handleFinishCallback(ctx, data, locale, user.id))) {
-    clearInlineKeyboard(ctx);
-    return;
+      return;
+    }
   }
 }

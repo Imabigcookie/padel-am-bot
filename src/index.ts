@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { createBot } from "./bot.js";
 import { prisma } from "./db/prisma.js";
+import { startReminderJob } from "./jobs/reminders.js";
 
 const token = process.env.BOT_TOKEN;
 
@@ -18,6 +19,8 @@ bot.catch((err) => {
 async function main() {
   await prisma.$connect();
   console.log("Database connected.");
+
+  startReminderJob(bot.api);
 
   await bot.start({
     onStart: (me) => {
